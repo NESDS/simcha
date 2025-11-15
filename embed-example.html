@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пример встраивания игры "Злой Чайник"</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .game-wrapper {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .game-frame {
+            width: 100%;
+            height: 80vh;
+            border: none;
+            border-radius: 15px;
+            background: white;
+        }
+
+        .info {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            color: white;
+            text-align: center;
+        }
+
+        .info h2 {
+            margin-bottom: 10px;
+            font-size: 1.5em;
+        }
+
+        .info p {
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        .button-example {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .play-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 18px;
+            transition: transform 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .play-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .game-frame {
+                height: 60vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🫖 Игра "Злой Чайник" 🫖</h1>
+            <p>Пример встраивания игры через iframe</p>
+        </div>
+
+        <div class="game-wrapper">
+            <!-- 
+                ИНСТРУКЦИЯ: 
+                Замените "index.html" на URL вашей игры на GitHub Pages
+                Например: https://ВАШ_НИК.github.io/angry-kettle-game/
+            -->
+            <iframe 
+                class="game-frame"
+                src="index.html"
+                allowfullscreen
+                title="Игра Злой Чайник"
+            ></iframe>
+        </div>
+
+        <div class="info">
+            <h2>📋 Как использовать этот пример</h2>
+            <p>
+                Этот файл показывает, как можно встроить игру на любой сайт с помощью <code>&lt;iframe&gt;</code>.
+                <br><br>
+                После публикации игры на GitHub Pages замените <code>src="index.html"</code> 
+                на URL вашей игры, например: 
+                <br>
+                <code>src="https://ВАШ_НИК.github.io/angry-kettle-game/"</code>
+            </p>
+        </div>
+
+        <div class="button-example">
+            <h2 style="color: white; margin-bottom: 15px;">Или используйте кнопку-ссылку:</h2>
+            <!-- Замените # на URL вашей игры -->
+            <a href="#" class="play-button" target="_blank">
+                🫖 Играть в "Злой Чайник"
+            </a>
+        </div>
+    </div>
+</body>
+</html>
+
