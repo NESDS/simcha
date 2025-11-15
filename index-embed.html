@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Злой Чайник - Игра</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <canvas id="gameCanvas"></canvas>
+        
+        <!-- Игровой интерфейс -->
+        <div class="game-info">
+            <div class="score">Очки: <span id="score">0</span></div>
+            <div class="lives">Жизни: <span id="lives">❤️❤️❤️</span></div>
+            <button id="soundBtn" class="sound-btn">🔊</button>
+        </div>
+        
+        <!-- Главное меню -->
+        <div id="mainMenu" class="menu">
+            <h1 class="menu-title">🫖 Злой Чайник 🫖</h1>
+            <div class="menu-content">
+                <button id="startBtn" class="menu-button primary">Начать игру</button>
+                <button id="howToPlayBtn" class="menu-button">Как играть</button>
+                <button id="settingsBtn" class="menu-button">Настройки</button>
+                <div class="high-score">
+                    <p>🏆 Лучший результат: <span id="highScore">0</span></p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Экран "Как играть" -->
+        <div id="howToPlayMenu" class="menu hidden">
+            <h2 class="menu-title">Как играть</h2>
+            <div class="menu-content instructions">
+                <p><strong>🎮 Управление:</strong></p>
+                <p>↑ ↓ ← → (стрелки) или W A S D</p>
+                
+                <p><strong>🎯 Цель:</strong></p>
+                <p>Собирайте капли и избегайте чайника!</p>
+                
+                <p><strong>💧 Капли:</strong></p>
+                <p>💧 Синие = +10 очков</p>
+                <p>💎 Золотые = +50 очков</p>
+                <p>☠️ Ядовитые = -1 жизнь</p>
+                
+                <p><strong>🫖 Чайник:</strong></p>
+                <p>Преследует вас! При столкновении -1 жизнь</p>
+                
+                <button id="backFromHowTo" class="menu-button">Назад</button>
+            </div>
+        </div>
+        
+        <!-- Экран настроек -->
+        <div id="settingsMenu" class="menu hidden">
+            <h2 class="menu-title">Настройки</h2>
+            <div class="menu-content settings">
+                <div class="setting-item">
+                    <span>🔊 Звук:</span>
+                    <button id="soundToggle" class="toggle-btn">ВКЛ</button>
+                </div>
+                <div class="setting-item">
+                    <span>🎵 Музыка:</span>
+                    <button id="musicToggle" class="toggle-btn">ВКЛ</button>
+                </div>
+                <button id="resetScoreBtn" class="menu-button danger">Сбросить рекорд</button>
+                <button id="backFromSettings" class="menu-button">Назад</button>
+            </div>
+        </div>
+        
+        <!-- Экран Game Over -->
+        <div id="gameOver" class="menu hidden">
+            <h2 class="menu-title game-over-title">Игра окончена!</h2>
+            <div class="menu-content">
+                <p class="final-score-text">Ваш счёт: <span id="finalScore">0</span></p>
+                <p id="newRecordText" class="new-record hidden">🎉 Новый рекорд! 🎉</p>
+                <button id="restartBtn" class="menu-button primary">Играть снова</button>
+                <button id="backToMenu" class="menu-button">Главное меню</button>
+            </div>
+        </div>
+    </div>
+    <audio id="backgroundMusic" loop preload="auto">
+        <source src="assets/audio/музыка для фона.mp3" type="audio/mpeg">
+    </audio>
+    <script src="game-embed.js"></script>
+</body>
+</html>
+
